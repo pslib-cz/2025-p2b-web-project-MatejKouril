@@ -58,6 +58,7 @@ function renderMoons() {
     let html = '';
     moonsData.forEach(moon => {
         let badgeClass = moon.difficulty === 'Easy' ? 'badge-easy' : (moon.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard');
+        if (moon.difficulty === 'Neutral') badgeClass = 'badge-neutral';
         
         html += `
         <div class="card fade-in">
@@ -72,15 +73,15 @@ function renderMoons() {
                 <div class="card-stats">
                     <div class="stat-item">
                         <span class="stat-label">Facility</span>
-                        <span class="stat-value">${moon.facility}%</span>
+                        <span class="stat-value">${moon.facility}</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-label">Mansion</span>
-                        <span class="stat-value">${moon.mansion}%</span>
+                        <span class="stat-value">${moon.mansion}</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-label">Mines</span>
-                        <span class="stat-value">${moon.mines}%</span>
+                        <span class="stat-value">${moon.mines}</span>
                     </div>
                 </div>
             </div>
@@ -94,7 +95,18 @@ function renderMonsters() {
     if (!container || typeof monstersData === 'undefined') return;
     
     let html = '';
+    let currentType = '';
+    
     monstersData.forEach(monster => {
+        if (monster.type !== currentType) {
+            if (currentType !== '') {
+                html += `<div class="section-divider" style="grid-column: 1 / -1; width: 100%; height: 2px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent); margin: 1rem 0;"></div>`;
+            }
+            currentType = monster.type;
+            let title = currentType === 'Outside' ? 'Outside Monsters' : 'Inside Monsters';
+            html += `<h2 class="section-title" style="grid-column: 1 / -1; width: 100%; margin-bottom: 0.5rem; justify-content: center; font-size: 1.8rem;">${title}</h2>`;
+        }
+        
         let badgeClass = monster.type === 'Outside' ? 'badge-neutral' : 'badge-hard';
         
         html += `
@@ -116,40 +128,59 @@ function renderLoot() {
     const container = document.getElementById('loot-container');
     if (!container || typeof lootData === 'undefined') return;
     
-    let html = `
-    <div class="table-responsive fade-in">
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>Item Name</th>
-                    <th>Rarity</th>
-                    <th>Value Range</th>
-                    <th>Spawn Chance</th>
-                    <th>Best Moon</th>
-                </tr>
-            </thead>
-            <tbody>
-    `;
+    let html = '<div class="database-list fade-in">';
     
     lootData.forEach(item => {
         let badgeClass = item.rarity === 'Common' ? 'badge-neutral' : (item.rarity === 'Uncommon' ? 'badge-easy' : 'badge-medium');
         if (item.rarity === 'Rare') badgeClass = 'badge-medium';
         
+        // Build spawns html
+        let spawnsHtml = '';
+        if (item.spawns && item.spawns.length > 0) {
+            item.spawns.forEach((spawn, index) => {
+                spawnsHtml += `
+                    <div class="spawn-item">
+                        <span class="spawn-moon">${spawn.moon}</span>
+                        <span class="spawn-divider">&mdash;</span>
+                        <span class="spawn-chance">${spawn.chance}</span>
+                    </div>
+                `;
+                if (index < item.spawns.length - 1) {
+                    spawnsHtml += `<span class="spawn-separator">|</span>`;
+                }
+            });
+        } else {
+            // Fallback just in case some items lack spawns array yet
+            spawnsHtml = `
+                    <div class="spawn-item">
+                        <span class="spawn-moon">${item.best_moon || 'Unknown'}</span>
+                        <span class="spawn-divider">&mdash;</span>
+                        <span class="spawn-chance">${item.spawn_chance || '?'}</span>
+                    </div>
+            `;
+        }
+        
         html += `
-                <tr>
-                    <td data-label="Item Name"><strong>${item.name}</strong></td>
-                    <td data-label="Rarity"><span class="badge ${badgeClass}" style="margin-bottom: 0;">${item.rarity}</span></td>
-                    <td data-label="Value Range">${item.value}</td>
-                    <td data-label="Spawn Chance">${item.spawn_chance}</td>
-                    <td data-label="Best Moon">${item.best_moon}</td>
-                </tr>
+        <div class="database-item" onclick="this.classList.toggle('active')">
+            <div class="database-header">
+                <div class="db-col db-name"><strong>${item.name}</strong></div>
+                <div class="db-col db-value">${item.value}</div>
+                <div class="db-col db-rarity"><span class="badge ${badgeClass}" style="margin-bottom: 0;">${item.rarity}</span></div>
+                <div class="db-col db-toggle"><i class="fa-solid fa-chevron-down transition-icon"></i></div>
+            </div>
+            <div class="database-details">
+                <div class="details-content">
+                    <h4 class="details-title">Spawn Locations</h4>
+                    <div class="spawns-inline">
+                        ${spawnsHtml}
+                    </div>
+                </div>
+            </div>
+        </div>
         `;
     });
     
-    html += `
-            </tbody>
-        </table>
-    </div>`;
+    html += '</div>';
     
     container.innerHTML = html;
 }
