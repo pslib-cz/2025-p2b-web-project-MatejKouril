@@ -7,7 +7,7 @@ Jednoduchý web jako průvodce pro hru Lethal Company.
 ## Odkazy
 
 * Wireframe / návrh: 
-* Živý web (GitHub Pages): 
+* Živý web (GitHub Pages): https://pslib-cz.github.io/2025-p2b-web-project-MatejKouril/
 
 ---
 
