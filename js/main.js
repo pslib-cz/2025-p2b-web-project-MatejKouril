@@ -60,11 +60,13 @@ function renderMoons() {
         let badgeClass = moon.difficulty === 'Easy' ? 'badge-easy' : (moon.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard');
         if (moon.difficulty === 'Neutral') badgeClass = 'badge-neutral';
         
+        const cardImgHtml = moon.image
+            ? `<img class="card-img" src="${moon.image}" alt="${moon.name} map">`
+            : `<div class="card-img"><i class="fa-solid ${moon.icon}"></i></div>`;
+        
         html += `
         <div class="card fade-in">
-            <div class="card-img">
-                <i class="fa-solid ${moon.icon}"></i>
-            </div>
+            ${cardImgHtml}
             <div class="card-content">
                 <span class="badge ${badgeClass}">${moon.difficulty}</span>
                 <h3 class="card-title">${moon.name}</h3>
@@ -111,9 +113,7 @@ function renderMonsters() {
         
         html += `
         <div class="card fade-in">
-            <div class="card-img" style="color: ${monster.type === 'Outside' ? '#A0A0A0' : '#640D14'};">
-                <i class="fa-solid ${monster.icon}"></i>
-            </div>
+            <img class="card-img" src="${monster.image}" alt="${monster.name}">
             <div class="card-content">
                 <span class="badge ${badgeClass}">${monster.type}</span>
                 <h3 class="card-title">${monster.name}</h3>
