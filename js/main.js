@@ -111,9 +111,40 @@ function renderMonsters() {
         
         let badgeClass = monster.type === 'Outside' ? 'badge-neutral' : 'badge-hard';
         
+        // Render carousel if multiple images exist, otherwise standard card image
+        let mediaHtml = '';
+        if (monster.images && monster.images.length > 0) {
+            let slidesHtml = '';
+            let dotsHtml = '';
+            monster.images.forEach((img, idx) => {
+                const activeClass = idx === 0 ? 'active' : '';
+                slidesHtml += `
+                <li class="carousel-slide ${activeClass}">
+                    <img src="${img}" alt="${monster.name} ${idx + 1}">
+                </li>`;
+                dotsHtml += `<span class="carousel-dot ${activeClass}" data-slide="${idx}"></span>`;
+            });
+            
+            mediaHtml = `
+            <div class="card-carousel">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        ${slidesHtml}
+                    </ul>
+                </div>
+                <button class="carousel-btn carousel-btn-prev" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="carousel-btn carousel-btn-next" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="carousel-dots">
+                    ${dotsHtml}
+                </div>
+            </div>`;
+        } else {
+            mediaHtml = `<img class="card-img" src="${monster.image}" alt="${monster.name}">`;
+        }
+        
         html += `
         <div class="card fade-in">
-            <img class="card-img" src="${monster.image}" alt="${monster.name}">
+            ${mediaHtml}
             <div class="card-content">
                 <span class="badge ${badgeClass}">${monster.type}</span>
                 <h3 class="card-title">${monster.name}</h3>
@@ -122,6 +153,66 @@ function renderMonsters() {
         </div>`;
     });
     container.innerHTML = html;
+    
+    // Initialize carousel event listeners
+    initCarouselControls();
+}
+
+function initCarouselControls() {
+    const container = document.getElementById('monsters-container');
+    if (!container) return;
+
+    container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.carousel-btn');
+        const dot = e.target.closest('.carousel-dot');
+
+        if (btn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const carousel = btn.closest('.card-carousel');
+            const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+            const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
+            const activeSlide = carousel.querySelector('.carousel-slide.active');
+            let activeIndex = slides.indexOf(activeSlide);
+
+            if (btn.classList.contains('carousel-btn-prev')) {
+                activeIndex = (activeIndex - 1 + slides.length) % slides.length;
+            } else {
+                activeIndex = (activeIndex + 1) % slides.length;
+            }
+
+            updateCarousel(carousel, slides, dots, activeIndex);
+        }
+
+        if (dot) {
+            e.preventDefault();
+            e.stopPropagation();
+            const carousel = dot.closest('.card-carousel');
+            const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+            const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
+            const targetIndex = parseInt(dot.getAttribute('data-slide'), 10);
+
+            updateCarousel(carousel, slides, dots, targetIndex);
+        }
+    });
+}
+
+function updateCarousel(carousel, slides, dots, targetIndex) {
+    slides.forEach((slide, idx) => {
+        if (idx === targetIndex) {
+            slide.classList.add('active');
+        } else {
+            slide.classList.remove('active');
+        }
+    });
+
+    dots.forEach((dot, idx) => {
+        if (idx === targetIndex) {
+            dot.classList.add('active');
+        } else {
+            dot.classList.remove('active');
+        }
+    });
 }
 
 function renderLoot() {
