@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loot & Scrap | Lethal Company Guide</title>
+    <meta name="description" content="Database of valuable scrap and loot in Lethal Company. Know what to bring back to the ship.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-user-astronaut"></i> Lethal<span>Guide</span>
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="moons.html" class="nav-link">Moons</a>
+                <a href="monsters.html" class="nav-link">Monsters</a>
+                <a href="loot.html" class="nav-link">Loot</a>
+                <a href="lore.html" class="nav-link">Lore</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container fade-in">
+                <h1>Scrap Database</h1>
+                <p>To meet the quota, you need to know what's valuable. Prioritize high-value, low-weight items when your inventory is full.</p>
+                
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span>Loot</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-2">
+            <div id="loot-container">
+                <!-- Table will be injected by main.js -->
+            </div>
+        </section>
+
+        <section class="related-content">
+            <div class="container">
+                <h2 class="section-title"><i class="fa-solid fa-link"></i> Related Content</h2>
+                <div class="grid-layout two-col">
+                    <a href="moons.html" class="card" style="text-align: center; padding: 2rem;">
+                        <i class="fa-solid fa-moon text-accent" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">Moons</h3>
+                        <p class="card-body">Find out which moons have the best scrap.</p>
+                    </a>
+                    <a href="index.html" class="card" style="text-align: center; padding: 2rem;">
+                        <i class="fa-solid fa-house text-accent" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">Gameplay Loop</h3>
+                        <p class="card-body">Review how selling scrap affects your quota.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Lethal Guide. Not affiliated with Zeekerss.</p>
+            <p class="mt-1" style="font-size: 0.8rem;">We love the Company.</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
